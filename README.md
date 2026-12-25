@@ -1,97 +1,81 @@
-# Workouts
+# Offline Workout Tracker
 
-A private, offline Android app for logging a lifting split. No account, no server, no ads,
-no INTERNET permission. Your data stays on your phone.
+A simple Android app to log your gym workouts. **No account, no ads, no internet.**
+Everything stays on your phone.
 
-<!-- Screenshots use made-up demo data. -->
 <p>
   <img src="docs/screenshots/today.png" width="160" alt="Today">
-  <img src="docs/screenshots/session.png" width="160" alt="Session">
+  <img src="docs/screenshots/session.png" width="160" alt="Logging a set">
   <img src="docs/screenshots/training.png" width="160" alt="Your training">
   <img src="docs/screenshots/progress.png" width="160" alt="Progress">
   <img src="docs/screenshots/body.png" width="160" alt="Your body">
 </p>
 
-## Features
+<sub>Screenshots use made-up demo data.</sub>
 
-- **One day per screen.** Today shows the muscle you're training, a one-line coaching sentence
-  from your own history, and your exercises pre-filled from last time.
-- **Fast logging.** Weight and reps per set, a few taps. Pounds, machine level, or body weight.
-- **Set tags.** easy · hard · drop set · a note, without clutter.
-- **Edit freely.** Swap, add, reorder (long-press drag) or drag to the bin; plan future days.
-- **Look back.** Per-exercise progress charts and a review page over 4 weeks to all time.
-- **Your body (optional).** Steps, calories, distance, heart rate and sleep from Health Connect,
-  read-only, set against your training.
-- **Own your data.** JSON export/restore (replace or merge) and optional auto-backup to any folder
-  you pick (for example a Google Drive folder), with dated copies.
-- **Import from notes.** A script converts Google Keep / plain-text workout notes into a backup.
-  See [docs/keep-import.md](docs/keep-import.md).
+## What it does
 
-## Build
+- Shows today's muscle group and what you lifted last time.
+- Log each set (weight and reps) in a couple of taps.
+- See your progress per exercise, and how often you train.
+- Optional: steps, heart rate and sleep from your watch (via Health Connect).
+- Back up to a file or a folder you choose (Google Drive works).
 
-Requirements: JDK 17 and the Android SDK (platform 36, build-tools 35). Android Studio works,
-or the command line:
+## Install it (no building needed)
 
-```
-# edit paths in scripts/env.sh for your machine first
-source scripts/env.sh
-./gradlew assembleDebug        # app/build/outputs/apk/debug/
-```
+1. On your Android phone, open the [**latest release**](../../releases/latest).
+2. Download the `.apk` file.
+3. Open it and allow the install when Android asks.
 
-### Release build and signing
+Needs Android 8.0 or newer.
 
-Create your own signing key once (see [keys/README.md](keys/README.md)), then:
+## Build it yourself
 
-```
-./gradlew assembleRelease      # app/build/outputs/apk/release/
-```
+1. Install [Android Studio](https://developer.android.com/studio).
+2. In Android Studio choose **File → Open** and select this folder (or **Clone Repository**
+   with this repo's URL).
+3. Wait for it to finish loading, then press **Run ▶** to start the app on an emulator or a
+   phone connected by USB.
 
-Keep the key safe: Android only installs an update signed with the same key, so losing it means
-uninstalling (and losing on-phone data unless you exported a backup).
+That's it. Android Studio installs everything else it needs.
 
-### Try it with demo data
+<details>
+<summary>Command line instead (optional)</summary>
+
+Needs JDK 17 and the Android SDK (`ANDROID_HOME` set).
 
 ```
-python3 -I scripts/make_demo_notes.py demo-notes
-python3 -I scripts/keep_to_backup.py demo-notes demo-backup.json
+./gradlew assembleDebug
 ```
 
-Copy `demo-backup.json` to the phone (or emulator: `adb push demo-backup.json /sdcard/Download/`)
-and restore it from More -> Restore -> Replace. For fake watch data on an emulator, see CLAUDE.md.
-
-## Install on your phone
-
-**Over Wi-Fi (no cable):** `./scripts/share-apk.sh` builds the signed release APK and serves it on
-your local network. Open the printed `http://<your-mac-ip>:8080/...apk` address in the phone's
-browser on the same Wi-Fi and allow the install.
-
-**Over USB:** turn on USB debugging (Settings -> About phone -> tap Build number 7 times ->
-Developer options), plug in, then `./scripts/install.sh`.
-
-Install the **release** build on a phone you use. A debug build is debuggable (its database can be
-read over USB) and is signed with a different key, so a later release build cannot update it
-without an uninstall that wipes your data.
+The APK is in `app/build/outputs/apk/debug/`.
+</details>
 
 ## Make it yours
 
-- Package name: `com.example.workouts`. Change `namespace` and `applicationId` in
-  `app/build.gradle.kts` (and the source folders) to your own.
-- Default split and exercises: `DefaultProgram` in `app/src/main/java/com/example/workouts/data/AppDatabase.kt`.
-- Daily step goal: `Bodies.STEP_GOAL` in `domain/Body.kt`.
-- Colours and the glass look: `ui/theme/Glass.kt`.
+| To change | Edit |
+|---|---|
+| App name | `app/src/main/res/values/strings.xml` |
+| Default muscle groups and exercises | `DefaultProgram` in `app/src/main/java/com/example/workouts/data/AppDatabase.kt` |
+| Daily step goal | `STEP_GOAL` in `.../domain/Body.kt` |
+| Colours | `.../ui/theme/Glass.kt` |
+| Package name (needed to publish your own copy) | `namespace` and `applicationId` in `app/build.gradle.kts` |
 
-## Docs
+## More
 
-- [CLAUDE.md](CLAUDE.md): project context, requirements, stack and conventions (handy for AI
-  coding assistants too).
-- [docs/data-model.md](docs/data-model.md): tables and how logging works.
-- [docs/decisions.md](docs/decisions.md): dated log of design and engineering decisions.
+- **Try it with demo data:** run `python3 scripts/make_demo_notes.py demo` and then
+  `python3 scripts/keep_to_backup.py demo demo.json`. Copy `demo.json` to the phone and restore it
+  from **More → Restore**.
+- **Coming from notes in Google Keep?** See [docs/keep-import.md](docs/keep-import.md).
+- **Signing your own release builds:** [keys/README.md](keys/README.md).
+- **How it works inside:** [CLAUDE.md](CLAUDE.md) (project guide, also handy for AI coding
+  assistants), [docs/data-model.md](docs/data-model.md), [docs/decisions.md](docs/decisions.md).
 
 ## Privacy
 
-The app has no INTERNET permission. It reads Health Connect only if you allow it, per data type.
-Android cloud backup is disabled (`allowBackup="false"`); backups go only where you put them.
+The app has no internet permission, so it cannot send your data anywhere. It reads watch data
+only if you allow it in Health Connect, and only reads.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE): free to use, change and share.

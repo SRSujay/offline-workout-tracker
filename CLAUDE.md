@@ -1,4 +1,4 @@
-# Workouts: offline Android workout tracker
+# Offline Workout Tracker
 
 Context for AI coding assistants (and humans) working on this repo. Keep it current: when a
 decision changes, update this file in the same change.
@@ -84,6 +84,13 @@ behind each change: `docs/decisions.md`.
   `adb shell am start -n com.example.workouts/.MainActivity --ez seedHealth true`, allow writes.
 - Emulator tip: `adb shell input draganddrop` may not fire the long-press drag; use raw
   `input motionevent DOWN … sleep 0.9 … MOVE … UP`.
+
+## CI and releases
+
+`.github/workflows/build.yml` builds, lints and tests every push on Linux. Publishing a GitHub
+Release (tag like `v0.12.0`) also builds a signed APK and attaches it to the release. The signing
+key comes from repo secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+Every public release must use the same key, or installed copies cannot update.
 
 ## Working conventions
 
