@@ -1,0 +1,18 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Built APKs and personal backups/imports
+dist/
+*.apk
+
+# Signing key and passwords: never commit
+keys/*
+!keys/README.md

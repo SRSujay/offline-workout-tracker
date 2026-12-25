@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432"><defs>
+ <radialGradient id="light" cx="24" cy="20" r="70" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#FF7638" stop-opacity="0.90"/>
+  <stop offset="0.28" stop-color="#FF4678" stop-opacity="0.40"/>
+  <stop offset="0.72" stop-color="#FF4678" stop-opacity="0.05"/>
+  <stop offset="1" stop-color="#FF4678" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ <clipPath id="ci"><circle cx="54" cy="54" r="36"/></clipPath>
+ <clipPath id="sq"><rect x="18" y="18" width="72" height="72" rx="16"/></clipPath>
+ <clipPath id="sqc"><rect x="18" y="18" width="72" height="72" rx="36"/></clipPath>
+</defs><rect width="108" height="108" fill="#060609"/><rect width="108" height="108" fill="url(#light)"/></svg>
