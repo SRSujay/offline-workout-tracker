@@ -51,6 +51,27 @@ Needs JDK 17 and the Android SDK (`ANDROID_HOME` set).
 The APK is in `app/build/outputs/apk/debug/`.
 </details>
 
+## Build it with an AI coding agent
+
+Any coding agent that can run commands on your computer works: Claude Code, OpenAI Codex,
+Cursor, Gemini CLI, GitHub Copilot (agent mode) and others.
+
+1. Open your agent in an empty folder.
+2. Paste this prompt:
+
+   ```text
+   Clone https://github.com/SRSujay/offline-workout-tracker and read AGENTS.md.
+   Follow its "Build and install from scratch" steps to build the app and install it
+   on my Android phone. Check what is already installed first, ask me before
+   installing any software, and tell me when you need me to do something on the phone.
+   ```
+
+3. Answer its questions. It installs what's missing, builds the app and puts it on your phone.
+
+Want changes? Ask in plain words, for example *"rename the app to Gym Log and make Legs the
+first day"*. [`AGENTS.md`](AGENTS.md) tells the agent how the project works and the rules
+it must keep (offline, no internet permission, never wipe your data).
+
 ## Make it yours
 
 | To change | Edit |
@@ -68,8 +89,7 @@ The APK is in `app/build/outputs/apk/debug/`.
   from **More → Restore**.
 - **Coming from notes in Google Keep?** See [docs/keep-import.md](docs/keep-import.md).
 - **Signing your own release builds:** [keys/README.md](keys/README.md).
-- **How it works inside:** [CLAUDE.md](CLAUDE.md) (project guide, also handy for AI coding
-  assistants), [docs/data-model.md](docs/data-model.md), [docs/decisions.md](docs/decisions.md).
+- **How it works inside:** [AGENTS.md](AGENTS.md) (project guide for people and coding agents), [docs/data-model.md](docs/data-model.md), [docs/decisions.md](docs/decisions.md).
 
 ## Privacy
 
